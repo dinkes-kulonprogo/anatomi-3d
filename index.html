@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anatomi Tubuh 3D</title>
+<meta name="description" content="Model anatomi tubuh manusia 3D berbahasa Indonesia. Putar, perbesar, dan ketuk bagian tubuh untuk membaca penjelasannya.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<div class="app">
+  <main class="kiri">
+    <div class="atas">
+      <div class="jk" role="group" aria-label="Tampilkan tubuh"><button type="button" data-jk="p">Perempuan</button><button type="button" data-jk="l">Laki-laki</button></div>
+      <label class="pilih"><span>Sistem</span><select id="sistem"></select></label>
+    </div>
+    <div class="kanvas" id="kanvas">
+      <canvas id="c" tabindex="0" aria-label="Model tubuh 3D. Geser untuk memutar, cubit untuk memperbesar, ketuk satu bagian untuk membaca penjelasannya. Dengan papan ketik: panah untuk memutar, tambah dan kurang untuk memperbesar."></canvas>
+      <div class="muat" id="muat" role="status"><b id="muatTeks">Menyiapkan model 3D</b><i><u id="muatIsi"></u></i></div>
+      <div class="gagal" id="gagal" role="alert" hidden><b id="gagalTeks"></b><button type="button" class="tombol" id="ulang">Coba lagi</button></div>
+    </div>
+    <div class="alat">
+      <div class="lapis" id="lapis" role="group" aria-label="Lapisan yang ditampilkan">
+        <button type="button" data-l="kulit">Kulit</button><button type="button" data-l="otot">Otot</button><button type="button" data-l="rangka">Rangka</button><button type="button" data-l="organ">Organ</button>
+      </div>
+      <div class="pandang" role="group" aria-label="Arah pandang">
+        <button type="button" data-v="depan">Depan</button><button type="button" data-v="samping">Samping</button><button type="button" data-v="belakang">Belakang</button><button type="button" id="putarOto" aria-pressed="false">Berputar</button>
+      </div>
+    </div>
+  </main>
+  <aside class="kanan">
+    <div class="ket" id="ket" aria-live="polite"></div>
+    <div class="aksi">
+      <button type="button" class="tombol" id="tur" aria-pressed="false">Putar penjelasan</button>
+      <button type="button" class="tombol sek" id="sembunyi" disabled>Sembunyikan</button>
+      <button type="button" class="tombol sek" id="kembali" disabled>Tampilkan semua</button>
+    </div>
+    <h2 id="daftarJudul">Daftar bagian</h2>
+    <div class="daftar" id="daftar"></div>
+    <details class="kredit"><summary>Sumber model dan batasannya</summary>
+      <p>Rangka, otot, organ, dan kulit laki-laki: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, lisensi CC BY-SA 2.1 Japan.</p>
+      <p>Kulit dan organ reproduksi perempuan: <a href="https://hubmapconsortium.github.io/ccf/pages/ccf-3d-reference-library.html" target="_blank" rel="noopener">Human Reference Atlas (HuBMAP)</a>, lisensi CC BY 4.0.</p>
+      <p>Model disederhanakan, dikelompokkan, dan diberi keterangan bahasa Indonesia. Pada tampilan perempuan, rangka, otot, dan organ dalam lainnya tetap memakai model laki-laki dewasa; kulit dan organ reproduksi perempuan disesuaikan ke rangka itu. Saraf tepi, kelenjar tiroid, kelenjar getah bening, dan pembuluh di lengan dan tungkai tidak ada di sumber model.</p>
+      <p>Untuk edukasi umum, bukan pengganti pemeriksaan.</p>
+    </details>
+  </aside>
+</div>
+<script type="module" src="aplikasi.js"></script>
+</body>
+</html>

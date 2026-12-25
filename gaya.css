@@ -1,0 +1,44 @@
+:root{--latar:#fbf4f5;--muka:#fff;--garis:#e3e0e1;--kuat:#9d9293;--teks:#392226;--redup:#6f6063;--aksen:#b3263c;--lembut:#f6e5e8;--aksen-teks:#8c1e2f;--ruang:#efe6e6}
+[data-warna=laut]{--aksen:#1257a8;--lembut:#dbe8f7;--aksen-teks:#0c3f7d}[data-warna=senja]{--aksen:#b4471f;--lembut:#fbe6dc;--aksen-teks:#8a3414}[data-warna=anggur]{--aksen:#7a2e5c;--lembut:#f3dfea;--aksen-teks:#5a1f43}[data-warna=hutan]{--aksen:#2f6b2a;--lembut:#e0efd9;--aksen-teks:#224f1f}[data-warna=malam]{--aksen:#1565c0;--lembut:#dbe7fb;--aksen-teks:#0d3f86}
+[data-mode=gelap]{color-scheme:dark;--latar:#0f1716;--muka:#18221f;--garis:#3d4d4a;--kuat:#7c8d89;--teks:#e9f0ee;--redup:#a7b6b3;--aksen:#b62f44;--lembut:#462328;--aksen-teks:#dea0ab;--ruang:#1c2725}
+[data-mode=gelap][data-warna=laut]{--aksen:#2e6bb2;--lembut:#16344e;--aksen-teks:#94b3d8}[data-mode=gelap][data-warna=senja]{--aksen:#b4471f;--lembut:#4d2f1f;--aksen-teks:#daa591}[data-mode=gelap][data-warna=anggur]{--aksen:#96597e;--lembut:#392634;--aksen-teks:#c7a7bb}[data-mode=gelap][data-warna=hutan]{--aksen:#41783c;--lembut:#203b23;--aksen-teks:#9bb899}[data-mode=gelap][data-warna=malam]{--aksen:#1c6ac2;--lembut:#173956;--aksen-teks:#8cb4e0}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--latar);color:var(--teks);font:16px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--aksen-teks);outline-offset:2px}
+.app{min-height:100%;display:grid;grid-template-rows:auto auto}
+.kiri{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:10px 12px 0;height:min(67vh,720px);height:min(67svh,720px);min-height:380px}
+.atas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch}
+.jk{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border:1px solid var(--garis);border-radius:12px;background:var(--muka)}
+.jk button{min-height:40px;padding:0 4px;border:0;border-radius:9px;background:none;font-size:13px;font-weight:700;color:var(--redup)}
+.jk [aria-pressed=true]{background:var(--aksen);color:#fff}
+.pilih{display:block;position:relative}.pilih span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pilih select{width:100%;height:100%;min-height:48px;padding:0 10px;border:1px solid var(--kuat);border-radius:12px;background:var(--muka);font-size:16px;font-weight:600}
+.kanvas{position:relative;min-height:0;border-radius:16px;overflow:hidden;background:var(--ruang)}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}canvas:focus-visible{outline-offset:-3px}
+.muat,.gagal{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background:var(--ruang)}
+.muat.kecil{inset:auto 0 0 0;padding:10px;background:none;gap:6px;font-size:13px}
+.muat i{display:block;width:180px;height:4px;border-radius:2px;background:var(--garis);overflow:hidden}.muat u{display:block;height:100%;width:0;background:var(--aksen);transition:width .2s}
+.alat{display:grid;gap:6px}
+.lapis,.pandang{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.alat button{min-height:44px;padding:0 4px;border:1px solid var(--garis);border-radius:10px;background:var(--muka);font-size:14px;font-weight:600}
+.alat [aria-pressed=true]{background:var(--lembut);border-color:var(--aksen-teks);color:var(--aksen-teks)}
+.kanan{padding:10px 12px 28px;min-width:0}
+.ket{min-height:112px;padding:12px 14px;border-radius:12px;background:#2e1a1e;color:#fff;font-size:15px;line-height:1.45}
+.ket strong{display:block;font-size:18px;line-height:1.25}.ket em{display:block;margin-bottom:6px;color:#e6cdd1;font-size:14px}.ket p{margin:0}
+.ket i{display:block;height:3px;margin-top:10px;border-radius:2px;background:#ffffff47;overflow:hidden}.ket i b{display:block;height:100%;width:0;background:#ffd23f;animation:isi linear forwards}@keyframes isi{to{width:100%}}
+.ket.sepi{background:var(--muka);color:var(--redup);border:1px dashed var(--kuat);display:grid;align-content:center}
+.aksi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}.aksi .tombol{padding:2px 6px;font-size:14px;line-height:1.2}
+.tombol{min-height:46px;padding:0 14px;border:1px solid var(--aksen);border-radius:10px;background:var(--aksen);color:#fff;font-weight:700;font-size:15px}
+.tombol.sek{background:var(--muka);border-color:var(--kuat);color:var(--teks);font-weight:600}.tombol:disabled{opacity:.5;cursor:default}
+h2{margin:18px 0 8px;font-size:16px;line-height:1.3}
+.daftar{display:flex;flex-wrap:wrap;gap:6px}
+.daftar button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border:1px solid var(--garis);border-radius:10px;background:var(--muka);font-size:14px;font-weight:500;text-align:left;line-height:1.25}
+.daftar button::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--w);box-shadow:0 0 0 1px #0003}
+.daftar [aria-pressed=true]{background:var(--lembut);border-color:var(--aksen-teks);color:var(--aksen-teks);font-weight:700}
+.daftar .hilang{opacity:.55;text-decoration:line-through}
+.kredit{margin-top:20px;font-size:14px;color:var(--redup)}.kredit summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}.kredit p{margin:0 0 8px}.kredit a{color:var(--aksen-teks)}
+@media(min-width:760px){.aksi{grid-template-columns:1fr 1fr;gap:8px}.aksi #tur{grid-column:1/-1}html,body{overflow:hidden}.app{height:100%;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) clamp(300px,32vw,400px)}.kiri{height:auto;min-height:0;padding:14px 0 14px 14px}.kanan{overflow-y:auto;padding:14px}.atas{grid-template-columns:240px minmax(200px,280px)}.alat{grid-template-columns:1fr 1fr}}
+@media(min-width:760px) and (max-width:1023px){.alat{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ket i b{animation:none;width:100%}.muat u{transition:none}}
