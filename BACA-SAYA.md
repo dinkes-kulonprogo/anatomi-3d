@@ -9,3 +9,6 @@ Halaman model 3D untuk web app Anatomi Tubuh. Berkas statis, tanpa proses build.
 4. Alamatnya menjadi `https://NAMA-AKUN.github.io/anatomi-3d/`.
 
 Pilihan pada alamat: `?jk=p` atau `?jk=l`, `&sistem=darah` (rangka, otot, saraf, darah, napas, cerna, kemih, endokrin, reproduksi, kulit, limfa), `&mode=gelap`.
+
+## Animasi siklus hidup
+`siklus.html` memakai `siklus.js`, `siklus.css`, dan `model/manusia.bin`. Pilihan pada alamat: `?tahap=janin` (janin, neonatus, balita, prasekolah, remaja, dewasa, lansia) dan `&mode=gelap`.

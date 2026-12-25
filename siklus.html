@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Siklus hidup 3D</title>
+<meta name="description" content="Animasi 3D tubuh manusia dari dalam kandungan sampai lansia, berbahasa Indonesia.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="siklus.css">
+</head>
+<body>
+<div class="tahap" id="tahap" role="group" aria-label="Tahap usia"></div>
+<div class="kanvas" id="kanvas">
+  <canvas id="c" role="img" aria-label="Animasi 3D"></canvas>
+  <div class="muat" id="muat" role="status"><b>Menyiapkan animasi 3D</b><i><u id="muatIsi"></u></i></div>
+  <div class="muat" id="gagal" role="alert" hidden><b id="gagalTeks"></b></div>
+</div>
+<p class="ket" id="ket" aria-live="polite"></p>
+<p class="kredit" id="kredit">Bentuk tubuh: <a href="https://github.com/makehumancommunity/makehuman" target="_blank" rel="noopener">MakeHuman</a> (CC0). Pakaian, suasana, dan gerakan dibuat untuk halaman ini. Ilustrasi edukasi, bukan ukuran klinis.</p>
+<script type="module" src="siklus.js"></script>
+</body>
+</html>

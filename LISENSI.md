@@ -19,5 +19,13 @@ HuBMAP CCF / Human Reference Atlas 3D Reference Object Library v1.3 (Browne K, S
 
 Perubahan: jumlah segitiga dikurangi, bentuk disesuaikan ke rangka BodyParts3D.
 
+## Animasi siklus hidup
+Berkas `manusia.bin`.
+
+Bentuk tubuh, ekspresi, dan bobot tulang dari MakeHuman dan MPFB2 (MakeHuman Community), CC0 1.0
+(https://github.com/makehumancommunity/makehuman, https://github.com/makehumancommunity/mpfb2).
+
+Perubahan: jumlah titik dikurangi dan digabung menjadi satu berkas. Pakaian, rambut, suasana, dan gerakan dibuat untuk halaman ini.
+
 ## Perangkat lunak
 three.js dan meshoptimizer, lisensi MIT.

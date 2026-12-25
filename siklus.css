@@ -1,0 +1,17 @@
+:root{--latar:#fbf4f5;--muka:#fff;--garis:#e3e0e1;--teks:#392226;--redup:#6f6063;--aksen:#b3263c;--ruang:#efe6e6}
+[data-warna=laut]{--aksen:#1257a8}[data-warna=senja]{--aksen:#b4471f}[data-warna=anggur]{--aksen:#7a2e5c}[data-warna=daun]{--aksen:#2f6b3a}
+[data-mode=gelap]{color-scheme:dark;--latar:#0f1716;--muka:#18221f;--garis:#3d4d4a;--teks:#e9f0ee;--redup:#a7b6b3;--ruang:#1c2725}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;gap:10px;padding:12px;background:var(--latar);color:var(--teks);font:16px/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.tahap{display:flex;gap:6px;overflow-x:auto;flex:none;scrollbar-width:none}
+.tahap button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--garis);border-radius:10px;background:var(--muka);color:inherit;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.tahap [aria-pressed=true]{background:var(--aksen);border-color:var(--aksen);color:#fff}
+:focus-visible{outline:2px solid var(--aksen);outline-offset:2px}
+.kanvas{position:relative;flex:1;min-height:0;border-radius:16px;overflow:hidden;background:var(--ruang)}
+canvas{display:block;width:100%;height:100%;cursor:grab;transition:opacity .25s}canvas.ganti{opacity:0}
+.muat{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background:var(--ruang)}
+.muat i{display:block;width:180px;height:4px;border-radius:2px;background:var(--garis);overflow:hidden}.muat u{display:block;height:100%;width:0;background:var(--aksen)}
+.ket,.kredit{margin:0;flex:none}.kredit{font-size:13px;color:var(--redup)}.kredit a{color:inherit}
+.tanam body{padding:0;background:none}.tanam .tahap,.tanam .ket,.tanam .kredit{display:none}.tanam .kanvas{border-radius:0}
+@media(prefers-reduced-motion:reduce){canvas{transition:none}}
