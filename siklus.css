@@ -14,4 +14,8 @@ canvas{display:block;width:100%;height:100%;cursor:grab;transition:opacity .25s}
 .muat i{display:block;width:180px;height:4px;border-radius:2px;background:var(--garis);overflow:hidden}.muat u{display:block;height:100%;width:0;background:var(--aksen)}
 .ket,.kredit{margin:0;flex:none}.kredit{font-size:13px;color:var(--redup)}.kredit a{color:inherit}
 .tanam body{padding:0;background:none}.tanam .tahap,.tanam .ket,.tanam .kredit{display:none}.tanam .kanvas{border-radius:0}
+canvas{position:relative}
+.pilih{flex:none;display:grid;gap:4px;font-size:14px;font-weight:600}.pilih select{min-height:44px;padding:0 10px;border:1px solid var(--garis);border-radius:10px;background:var(--muka);color:inherit;font:inherit;font-size:16px}
+.kunci{display:flex;flex-wrap:wrap;gap:4px 14px;flex:none;font-size:14px}.kunci span{display:inline-flex;align-items:center;gap:6px}.kunci i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px #0003}
+.tanam .pilih,.tanam .kunci{display:none}
 @media(prefers-reduced-motion:reduce){canvas{transition:none}}

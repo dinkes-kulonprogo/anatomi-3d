@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="id" data-halaman="kesehatan">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Animasi kesehatan 3D</title>
+<meta name="description" content="Animasi 3D kesehatan ibu hamil, ibu dan anak, gizi, penyakit menular, dan penyakit tidak menular, berbahasa Indonesia.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="siklus.css">
+</head>
+<body>
+<label class="pilih"><span>Pilih topik</span><select id="kelompok"></select></label>
+<div class="tahap" id="tahap" role="group" aria-label="Langkah"></div>
+<div class="kanvas" id="kanvas">
+  <canvas id="c" role="img" aria-label="Animasi 3D"></canvas>
+  <div class="muat" id="muat" role="status"><b>Menyiapkan animasi 3D</b><i><u id="muatIsi"></u></i></div>
+  <div class="muat" id="gagal" role="alert" hidden><b id="gagalTeks"></b></div>
+</div>
+<div class="kunci" id="kunci"></div>
+<p class="ket" id="ket" aria-live="polite"></p>
+<p class="kredit" id="kredit">Bentuk tubuh: <a href="https://github.com/makehumancommunity/makehuman" target="_blank" rel="noopener">MakeHuman</a> (CC0). Organ dan siluet tubuh: <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html" target="_blank" rel="noopener">BodyParts3D</a>, © The Database Center for Life Science, CC BY-SA 2.1 Japan. Pakaian, suasana, dan gerakan dibuat untuk halaman ini. Ilustrasi edukasi, ukuran dan warna tidak sebenarnya, bukan pengganti pemeriksaan.</p>
+<script type="module" src="siklus.js"></script>
+</body>
+</html>
