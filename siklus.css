@@ -16,6 +16,19 @@ canvas{display:block;width:100%;height:100%;cursor:grab;transition:opacity .25s}
 .tanam body{padding:0;background:none}.tanam .tahap,.tanam .ket,.tanam .kredit{display:none}.tanam .kanvas{border-radius:0}
 canvas{position:relative}
 .pilih{flex:none;display:grid;gap:4px;font-size:14px;font-weight:600}.pilih select{min-height:44px;padding:0 10px;border:1px solid var(--garis);border-radius:10px;background:var(--muka);color:inherit;font:inherit;font-size:16px}
-.kunci{display:flex;flex-wrap:wrap;gap:4px 14px;flex:none;font-size:14px}.kunci span{display:inline-flex;align-items:center;gap:6px}.kunci i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px #0003}
-.tanam .pilih,.tanam .kunci{display:none}
+.tanam .pilih{display:none}
 @media(prefers-reduced-motion:reduce){canvas{transition:none}}
+/* nama bagian dan garis penunjuk di atas gambar 3D */
+.nama3d{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity .25s;--nl:#fffffff0;--nt:#392226}.nama3d.sembunyi{opacity:0}
+[data-mode=gelap] .nama3d{--nl:#18221ff0;--nt:#e9f0ee}
+.nama3d svg{position:absolute;inset:0;width:100%;height:100%}
+.nama3d path{fill:none;stroke-linecap:round;stroke-linejoin:round}.nama3d .tepi{stroke:#fff;stroke-width:3.4;opacity:.8}.nama3d .isi{stroke:#2a171b;stroke-width:1.3}
+.nama3d .titik{fill:#fff;stroke:#2a171b;stroke-width:1.7}.nama3d .denyar{fill:none;stroke:#ffd23f;stroke-width:2.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.nama3d g{transition:filter .2s}.nama3d .sorot .isi{stroke-width:2.4}.nama3d .sorot .titik{fill:#ffd23f}
+.nama3d .dipilih .tepi{stroke:#180b0e;stroke-width:5.5;opacity:1}.nama3d .dipilih .isi{stroke:#ffd23f;stroke-width:2.4}.nama3d .dipilih .titik{fill:#ffd23f;stroke:#180b0e}.nama3d .dipilih .denyar{animation:denyar 1.5s ease-out infinite}
+.nama3d.ada-pilih g:not(.dipilih) path{opacity:.35}
+.nama3d button{position:absolute;left:0;top:0;width:max-content;margin:0;padding:4px 7px;border:0;border-radius:8px;background:var(--nl);color:var(--nt);font-family:inherit;font-weight:600;font-size:var(--h,13px);line-height:1.2;text-align:left;text-wrap:balance;cursor:pointer;pointer-events:auto;box-shadow:0 1px 3px #0003;transition:opacity .25s,background-color .15s}
+.nama3d button i{display:inline-block;width:.7em;height:.7em;margin-right:5px;border-radius:50%;box-shadow:0 0 0 1px #0004}
+.nama3d button::after{content:"";position:absolute;inset:-6px -4px}
+.nama3d button:hover{background:#f6dfe0;color:#392226}.nama3d button.dipilih{background:#180b0e;color:#ffd23f}.nama3d button.samar{opacity:.5}
+@keyframes denyar{from{transform:scale(.8);opacity:1}to{transform:scale(2.6);opacity:0}}
