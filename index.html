@@ -19,6 +19,7 @@
       <canvas id="c" tabindex="0" aria-label="Model tubuh 3D. Geser untuk memutar, cubit untuk memperbesar, ketuk satu bagian untuk membaca penjelasannya. Dengan papan ketik: panah untuk memutar, tambah dan kurang untuk memperbesar."></canvas>
       <div class="muat" id="muat" role="status"><b id="muatTeks">Menyiapkan model 3D</b><i><u id="muatIsi"></u></i></div>
       <div class="gagal" id="gagal" role="alert" hidden><b id="gagalTeks"></b><button type="button" class="tombol" id="ulang">Coba lagi</button></div>
+      <div class="ket" id="ket" aria-live="polite"></div>
     </div>
     <div class="alat">
       <div class="lapis" id="lapis" role="group" aria-label="Lapisan yang ditampilkan">
@@ -30,7 +31,6 @@
     </div>
   </main>
   <aside class="kanan">
-    <div class="ket" id="ket" aria-live="polite"></div>
     <div class="aksi">
       <button type="button" class="tombol" id="tur" aria-pressed="false">Putar penjelasan</button>
       <button type="button" class="tombol sek" id="sembunyi" disabled>Sembunyikan</button>

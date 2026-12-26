@@ -8,7 +8,7 @@ body{background:var(--latar);color:var(--teks);font:16px/1.5 "Hanken Grotesk",sy
 button,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--aksen-teks);outline-offset:2px}
 .app{min-height:100%;display:grid;grid-template-rows:auto auto}
-.kiri{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:10px 12px 0;height:min(67vh,720px);height:min(67svh,720px);min-height:380px}
+.kiri{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:10px 12px 0;height:min(86vh,800px);height:min(86svh,800px);min-height:420px}
 .atas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch}
 .jk{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border:1px solid var(--garis);border-radius:12px;background:var(--muka)}
 .jk button{min-height:40px;padding:0 4px;border:0;border-radius:9px;background:none;font-size:13px;font-weight:700;color:var(--redup)}
@@ -18,17 +18,19 @@ button,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:mani
 .kanvas{position:relative;min-height:0;border-radius:16px;overflow:hidden;background:var(--ruang)}
 canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}canvas:focus-visible{outline-offset:-3px}
 .muat,.gagal{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background:var(--ruang)}
-.muat.kecil{inset:auto 0 0 0;padding:10px;background:none;gap:6px;font-size:13px}
+.muat.kecil{inset:0 0 auto 0;padding:10px;background:none;gap:6px;font-size:13px}
 .muat i{display:block;width:180px;height:4px;border-radius:2px;background:var(--garis);overflow:hidden}.muat u{display:block;height:100%;width:0;background:var(--aksen);transition:width .2s}
 .alat{display:grid;gap:6px}
 .lapis,.pandang{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .alat button{min-height:44px;padding:0 4px;border:1px solid var(--garis);border-radius:10px;background:var(--muka);font-size:14px;font-weight:600}
 .alat [aria-pressed=true]{background:var(--lembut);border-color:var(--aksen-teks);color:var(--aksen-teks)}
 .kanan{padding:10px 12px 28px;min-width:0}
-.ket{min-height:112px;padding:12px 14px;border-radius:12px;background:#2e1a1e;color:#fff;font-size:15px;line-height:1.45}
-.ket strong{display:block;font-size:18px;line-height:1.25}.ket em{display:block;margin-bottom:6px;color:#e6cdd1;font-size:14px}.ket p{margin:0}
-.ket i{display:block;height:3px;margin-top:10px;border-radius:2px;background:#ffffff47;overflow:hidden}.ket i b{display:block;height:100%;width:0;background:#ffd23f;animation:isi linear forwards}@keyframes isi{to{width:100%}}
-.ket.sepi{background:var(--muka);color:var(--redup);border:1px dashed var(--kuat);display:grid;align-content:center}
+/* penjelasan di dalam gambar; kamera menyisakan tempat di bawah supaya modelnya tidak tertutup */
+.ket{position:absolute;left:8px;right:8px;bottom:8px;max-width:760px;margin:0 auto;padding:8px 12px;border-radius:10px;background:#180b0eeb;color:#fff;font-size:13px;line-height:1.38;pointer-events:none}
+.ket strong{font-size:14px;color:#ffd23f}.ket em{margin-left:8px;color:#e6cdd1}.ket p{margin:0;text-wrap:pretty}
+.ket i{position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:#ffffff40;overflow:hidden}.ket i b{display:block;height:100%;width:0;background:#ffd23f;animation:isi linear forwards}@keyframes isi{to{width:100%}}
+.ket.sepi{padding:6px 12px;text-align:center}
+@media(min-width:600px){.ket{left:12px;right:12px;bottom:12px;padding:10px 16px;font-size:15px}.ket strong{font-size:17px}.ket.sepi{padding:6px 16px;font-size:14px}}
 .aksi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}.aksi .tombol{padding:2px 6px;font-size:14px;line-height:1.2}
 .tombol{min-height:46px;padding:0 14px;border:1px solid var(--aksen);border-radius:10px;background:var(--aksen);color:#fff;font-weight:700;font-size:15px}
 .tombol.sek{background:var(--muka);border-color:var(--kuat);color:var(--teks);font-weight:600}.tombol:disabled{opacity:.5;cursor:default}
@@ -42,3 +44,18 @@ h2{margin:18px 0 8px;font-size:16px;line-height:1.3}
 @media(min-width:760px){.aksi{grid-template-columns:1fr 1fr;gap:8px}.aksi #tur{grid-column:1/-1}html,body{overflow:hidden}.app{height:100%;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) clamp(300px,32vw,400px)}.kiri{height:auto;min-height:0;padding:14px 0 14px 14px}.kanan{overflow-y:auto;padding:14px}.atas{grid-template-columns:240px minmax(200px,280px)}.alat{grid-template-columns:1fr 1fr}}
 @media(min-width:760px) and (max-width:1023px){.alat{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ket i b{animation:none;width:100%}.muat u{transition:none}}
+/* nama bagian dan garis penunjuk di atas gambar 3D */
+.nama3d{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity .25s;--nl:#fffffff0;--nt:#392226}.nama3d.sembunyi{opacity:0}
+[data-mode=gelap] .nama3d{--nl:#18221ff0;--nt:#e9f0ee}
+.nama3d svg{position:absolute;inset:0;width:100%;height:100%}
+.nama3d path{fill:none;stroke-linecap:round;stroke-linejoin:round}.nama3d .tepi{stroke:#fff;stroke-width:3.4;opacity:.8}.nama3d .isi{stroke:#2a171b;stroke-width:1.3}
+.nama3d .titik{fill:#fff;stroke:#2a171b;stroke-width:1.7}.nama3d .denyar{fill:none;stroke:#ffd23f;stroke-width:2.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.nama3d g{transition:filter .2s}.nama3d .sorot .isi{stroke-width:2.4}.nama3d .sorot .titik{fill:#ffd23f}
+.nama3d .dipilih .tepi{stroke:#180b0e;stroke-width:5.5;opacity:1}.nama3d .dipilih .isi{stroke:#ffd23f;stroke-width:2.4}.nama3d .dipilih .titik{fill:#ffd23f;stroke:#180b0e}.nama3d .dipilih .denyar{animation:denyar 1.5s ease-out infinite}
+.nama3d.ada-pilih g:not(.dipilih) path{opacity:.35}
+.nama3d button{max-width:var(--kol,176px);position:absolute;left:0;top:0;width:max-content;margin:0;padding:4px 7px;border:0;border-radius:8px;background:var(--nl);color:var(--nt);font-family:inherit;font-weight:600;font-size:var(--h,13px);line-height:1.2;text-align:left;text-wrap:balance;cursor:pointer;pointer-events:auto;box-shadow:0 1px 3px #0003;transition:opacity .25s,background-color .15s}
+.nama3d button i{display:inline-block;width:.7em;height:.7em;margin-right:5px;border-radius:50%;box-shadow:0 0 0 1px #0004}
+.nama3d button::after{content:"";position:absolute;inset:-6px -4px}
+.nama3d button:hover{background:#f6dfe0;color:#392226}.nama3d button.dipilih{background:#180b0e;color:#ffd23f}.nama3d button.samar{opacity:.5}
+@keyframes denyar{from{transform:scale(.8);opacity:1}to{transform:scale(2.6);opacity:0}}
+.nama3d.sempit button i{display:none}
