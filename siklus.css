@@ -34,7 +34,14 @@ canvas{position:relative}
 @keyframes denyar{from{transform:scale(.8);opacity:1}to{transform:scale(2.6);opacity:0}}
 /* penjelasan di dalam gambar; kamera menyisakan tempat di bawah supaya animasinya tidak tertutup */
 .ket{position:absolute;left:8px;right:8px;bottom:8px;max-width:760px;margin:0 auto;padding:8px 12px;border-radius:10px;background:#180b0eeb;color:#fff;font-size:13px;line-height:1.38;pointer-events:none}
-.ket strong{display:block;font-size:14px}.ket.bagian strong{color:#ffd23f}.ket span{display:block;text-wrap:pretty}
+.ket strong{display:block;font-size:14px}.ket.bagian strong{color:#ffd23f}.ket>span{display:block;text-wrap:pretty}
 .ket i{position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:#ffffff40;overflow:hidden}.ket i b{display:block;height:100%;width:0;background:#ffd23f;animation:isi linear forwards}
 @keyframes isi{to{width:100%}}
 @media(min-width:480px){.ket{left:12px;right:12px;bottom:12px;padding:10px 16px;font-size:15px}.ket strong{font-size:16px}}
+
+/* istilah ilmiah: baris atas pada nama, huruf miring pada tulisan; kata muncul satu per satu */
+.nama3d .ilmiah{font-style:italic;font-weight:700}.nama3d small{display:block;font-size:.86em;font-weight:500;opacity:.92}
+.nama3d button.giliran{background:#ffd23f;color:#180b0e}
+.kata{display:inline-block;animation:kata .45s ease-out both}.kata.ilmiah,.istilah-ilmiah{font-style:italic;font-weight:700;color:#ffd23f}
+@keyframes kata{from{opacity:0;transform:translateY(.45em)}to{opacity:1;transform:none}}
+.nama3d button{min-width:min-content}
